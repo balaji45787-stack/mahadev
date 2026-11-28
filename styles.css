@@ -1,6 +1,6 @@
 /* =========================================================
-   MAHADEV BAZAR — Mobile-Only Single-Page View
-   Locked to a 420px mobile viewport (centered on larger screens)
+   MAHADEV BAZAR — Mobile-Only Full-Screen Single-Page View
+   Locked to a 430px mobile viewport (full screen on phones)
    ========================================================= */
 
 :root {
@@ -13,9 +13,9 @@
   --gold-gradient: linear-gradient(135deg, #f9d876 0%, #e0a92b 55%, #a87415 100%);
 
   --silver: #f1f3f7;
-  --muted: #9ca3af;
-  --border: rgba(255, 255, 255, 0.09);
-  --border-gold: rgba(224, 169, 43, 0.32);
+  --muted: #b0b7c3;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-gold: rgba(224, 169, 43, 0.36);
 
   --radius: 16px;
 }
@@ -40,21 +40,29 @@ body {
 body {
   display: flex;
   justify-content: center;
-  align-items: flex-start;
+  align-items: stretch;
 }
 
-/* Mobile-only frame — never expands into a PC layout */
+/* Mobile-only full-screen shell */
 .mobile-shell {
   width: 100%;
-  max-width: 420px;
+  max-width: 430px;
   min-height: 100dvh;
-  background: radial-gradient(circle at 50% 18%, rgba(224, 169, 43, 0.1) 0%, var(--bg-phone) 55%);
+  background: radial-gradient(circle at 50% 18%, rgba(224, 169, 43, 0.12) 0%, var(--bg-phone) 58%);
   border-inline: 1px solid rgba(255, 255, 255, 0.07);
   box-shadow: 0 0 60px rgba(0, 0, 0, 0.9);
-  padding: 10px 14px 14px;
+  padding: 16px 16px 22px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 18px;
+}
+
+@media (max-width: 480px) {
+  .mobile-shell {
+    max-width: 100%;
+    border-inline: none;
+    box-shadow: none;
+  }
 }
 
 /* Top App Header */
@@ -63,19 +71,19 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding-bottom: 8px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--border);
 }
 
 .brand-mini {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
 }
 
 .brand-avatar {
-  width: 34px;
-  height: 34px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   object-fit: cover;
   border: 1.5px solid var(--gold-main);
@@ -85,48 +93,50 @@ body {
 .brand-name {
   display: block;
   font-family: "Cinzel", serif;
-  font-size: 0.88rem;
+  font-size: 1.02rem;
   font-weight: 800;
   letter-spacing: 0.06em;
   background: var(--gold-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  line-height: 1.1;
+  line-height: 1.15;
 }
 
 .brand-status {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 0.68rem;
+  gap: 6px;
+  font-size: 0.78rem;
   color: var(--muted);
+  margin-top: 2px;
 }
 
 .brand-status .dot {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: #22c55e;
   box-shadow: 0 0 6px #22c55e;
 }
 
 .header-tag {
-  font-size: 0.74rem;
+  font-size: 0.82rem;
   font-weight: 700;
   color: var(--gold-light);
   background: var(--bg-card);
   border: 1px solid var(--border-gold);
   border-radius: 999px;
-  padding: 4px 10px;
+  padding: 6px 12px;
 }
 
-/* Main Single Page Stack */
+/* Full-Screen Vertical Flow with Generous Margins */
 .single-page {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  gap: 16px;
+  justify-content: space-between;
+  gap: 20px;
 }
 
 /* 1. Title & Description */
@@ -137,11 +147,11 @@ body {
 
 .title-main {
   font-family: "Cinzel", serif;
-  font-size: clamp(1.35rem, 5.5vw, 1.65rem);
+  font-size: clamp(1.65rem, 6.8vw, 2.05rem);
   font-weight: 800;
   letter-spacing: 0.06em;
-  line-height: 1.12;
-  margin-bottom: 6px;
+  line-height: 1.15;
+  margin-bottom: 12px;
 }
 
 .title-main .gold {
@@ -156,14 +166,20 @@ body {
 }
 
 .desc-text {
-  font-size: 0.84rem;
+  font-size: 1rem;
   color: var(--muted);
-  line-height: 1.45;
+  line-height: 1.58;
+  padding-inline: 4px;
 }
 
 /* 2. Video Showcase */
 .video-stage {
   width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-block: 4px;
 }
 
 .video-frame {
@@ -179,7 +195,7 @@ body {
   display: block;
   width: 100%;
   height: auto;
-  max-height: min(48dvh, 360px);
+  max-height: min(44dvh, 380px);
   object-fit: contain;
   background: #000;
 }
@@ -189,22 +205,24 @@ body {
   background: var(--bg-card);
   border: 1px solid var(--border-gold);
   border-radius: var(--radius);
-  padding: 11px 14px;
+  padding: 15px 16px;
   text-align: center;
+  margin-block: 2px;
 }
 
 .dm-notice-card p {
-  font-size: 0.88rem;
+  font-size: 1.02rem;
   font-weight: 600;
   color: var(--gold-light);
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 /* 4. Telegram CTA */
 .cta-block {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 10px;
+  padding-bottom: 4px;
 }
 
 .btn-telegram {
@@ -212,13 +230,13 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  padding: 12px 18px;
+  gap: 10px;
+  padding: 15px 20px;
   border-radius: 999px;
   background: linear-gradient(135deg, #2aabee 0%, #1d8ec9 100%);
   color: #ffffff;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 1.06rem;
   text-decoration: none;
   box-shadow: 0 10px 26px rgba(34, 158, 217, 0.35);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -229,13 +247,13 @@ body {
 }
 
 .tg-icon {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   fill: currentColor;
 }
 
 .sub-note {
   text-align: center;
-  font-size: 0.73rem;
+  font-size: 0.82rem;
   color: var(--muted);
 }
