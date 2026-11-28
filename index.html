@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mahadev Bazar — Mobile View</title>
+  <meta
+    name="description"
+    content="Mahadev Bazar — A1 Quality Maal, Home Delivery Available, No Advance. DM me on Telegram."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="mobile-shell">
+    <!-- Top Compact App Bar -->
+    <header class="app-header">
+      <div class="brand-mini">
+        <img src="mahadev.jpg" alt="Mahadev Bazar" class="brand-avatar" />
+        <div>
+          <span class="brand-name">MAHADEV BAZAR</span>
+          <span class="brand-status"><i class="dot"></i> Online Now</span>
+        </div>
+      </div>
+
+      <span class="header-tag">₹ INR</span>
+    </header>
+
+    <!-- Single Page Mobile Content -->
+    <main class="single-page">
+      <!-- 1. Title & Description First -->
+      <section class="info-block">
+        <h1 class="title-main">
+          <span class="gold">MAHADEV</span> <span class="silver">BAZAR</span>
+        </h1>
+        <p class="desc-text">
+          A1 Quality Maal • Home Delivery Available • No Advance.
+          DM me on Telegram for direct orders &amp; details.
+        </p>
+      </section>
+
+      <!-- 2. Video Showcase -->
+      <section class="video-stage">
+        <div class="video-frame">
+          <video
+            class="showcase-video"
+            src="video1.mp4"
+            poster="mahadev.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+            controls
+          >
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </section>
+
+      <!-- 3. Direct Telegram Buy Notice -->
+      <section class="dm-notice-card">
+        <p>If you want to buy, please DM me on Telegram.</p>
+      </section>
+
+      <!-- 4. Telegram DM CTA -->
+      <section class="cta-block">
+        <a
+          href="https://t.me/mahadevdealA1"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-telegram"
+          id="telegramBtn"
+        >
+          <svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M21.9 3.6c-.3-.3-.8-.4-1.3-.2L2.5 10.6c-.6.2-.9.7-.9 1.2s.4 1 .9 1.2l4.4 1.5 1.7 5.3c.2.5.6.8 1.1.8h.1c.5 0 .9-.3 1.2-.7l2.5-3.4 4.5 3.3c.3.2.6.3.9.3.2 0 .4 0 .6-.1.5-.2.8-.6.9-1.1l2.8-14c.1-.5 0-1-.3-1.3zM9.8 14.3l-.9 3.1-.9-2.8 9.2-6.9-7.4 6.6z"
+            />
+          </svg>
+          <span>DM Me on Telegram</span>
+        </a>
+        <p class="sub-note">Direct Telegram DM • @mahadevdealA1</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

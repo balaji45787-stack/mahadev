@@ -1,0 +1,241 @@
+/* =========================================================
+   MAHADEV BAZAR — Mobile-Only Single-Page View
+   Locked to a 420px mobile viewport (centered on larger screens)
+   ========================================================= */
+
+:root {
+  --bg-outer: #020203;
+  --bg-phone: #050507;
+  --bg-card: #11131a;
+
+  --gold-light: #f9d876;
+  --gold-main: #e0a92b;
+  --gold-gradient: linear-gradient(135deg, #f9d876 0%, #e0a92b 55%, #a87415 100%);
+
+  --silver: #f1f3f7;
+  --muted: #9ca3af;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-gold: rgba(224, 169, 43, 0.32);
+
+  --radius: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--bg-outer);
+  color: var(--silver);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* Mobile-only frame — never expands into a PC layout */
+.mobile-shell {
+  width: 100%;
+  max-width: 420px;
+  min-height: 100dvh;
+  background: radial-gradient(circle at 50% 18%, rgba(224, 169, 43, 0.1) 0%, var(--bg-phone) 55%);
+  border-inline: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.9);
+  padding: 10px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Top App Header */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand-mini {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.brand-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--gold-main);
+  background: #000;
+}
+
+.brand-name {
+  display: block;
+  font-family: "Cinzel", serif;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1.1;
+}
+
+.brand-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.brand-status .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 6px #22c55e;
+}
+
+.header-tag {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+/* Main Single Page Stack */
+.single-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 16px;
+}
+
+/* 1. Title & Description */
+.info-block {
+  text-align: center;
+  padding-top: 4px;
+}
+
+.title-main {
+  font-family: "Cinzel", serif;
+  font-size: clamp(1.35rem, 5.5vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.12;
+  margin-bottom: 6px;
+}
+
+.title-main .gold {
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.title-main .silver {
+  color: var(--silver);
+}
+
+.desc-text {
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* 2. Video Showcase */
+.video-stage {
+  width: 100%;
+}
+
+.video-frame {
+  width: 100%;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border-gold);
+  background: #000;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+}
+
+.showcase-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(48dvh, 360px);
+  object-fit: contain;
+  background: #000;
+}
+
+/* 3. Direct Telegram Buy Notice */
+.dm-notice-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius);
+  padding: 11px 14px;
+  text-align: center;
+}
+
+.dm-notice-card p {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--gold-light);
+  line-height: 1.4;
+}
+
+/* 4. Telegram CTA */
+.cta-block {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.btn-telegram {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2aabee 0%, #1d8ec9 100%);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(34, 158, 217, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-telegram:active {
+  transform: scale(0.98);
+}
+
+.tg-icon {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.sub-note {
+  text-align: center;
+  font-size: 0.73rem;
+  color: var(--muted);
+}
